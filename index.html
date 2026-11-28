@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AyahChacha Lite — Sistem Manajemen Operasional Tambang</title>
+  <title>PuguhJogja Lite — Sistem Manajemen Operasional Tambang</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -61,7 +60,7 @@
             <i class="fa-solid fa-helmet-safety"></i>
           </div>
           <div>
-            <h1 class="text-xl font-bold tracking-tight">AyahChacha Lite</h1>
+            <h1 class="text-xl font-bold tracking-tight">PuguhJogja Lite</h1>
             <p class="text-xs text-slate-500 dark:text-slate-400">Sistem Manajemen Tambang & Fleet</p>
           </div>
         </div>
@@ -104,8 +103,8 @@
       </form>
 
       <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex justify-between">
-        <span>Admin: <b>admin / admin123</b></span>
-        <span>Checker: <b>checker / viewer123</b></span>
+        <span>Admin: <b>puguh999 / admin123</b></span>
+        <span>Checker: <b>ceck999 / viewer123</b></span>
       </div>
     </div>
   </div>
@@ -120,7 +119,7 @@
             <i class="fa-solid fa-truck-monster"></i>
           </div>
           <div>
-            <span class="font-bold text-base sm:text-lg tracking-tight">AyahChacha <span class="text-amber-400">Lite</span></span>
+            <span class="font-bold text-base sm:text-lg tracking-tight">PuguhJogja <span class="text-amber-400">Lite</span></span>
             <span id="connectionBadge" class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Lokal</span>
           </div>
         </div>
@@ -635,10 +634,10 @@
   <script>
     // ==================== KONFIGURASI URL APPS SCRIPT TERTANAM ====================
     // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyp3OifyH36N0BbBIdOZIDQtcWEH8fXxGzQzzFlDYZ7vR_DgcfkGXBpw-eu0lONeadZ/exec';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzIWNLitXm1uRyk3BTFSSsZgkGYQEHiZrT3lhOjHYm8TQOVdxfgYpv-O_JdwxBfHEor/exec';
 
     function resolveGasUrl() {
-      const saved = localStorage.getItem('AyahChacha_gas_url');
+      const saved = localStorage.getItem('PuguhJogja_gas_url');
       if (saved !== null) return saved.trim();
       if (DEFAULT_GAS_URL && !DEFAULT_GAS_URL.includes('GANTI_DENGAN_URL_WEB_APP_ANDA')) {
         return DEFAULT_GAS_URL.trim();
@@ -652,7 +651,7 @@
     let tempImages = { bbmFotoPreview: '', kasFotoPreview: '' };
 
     // Data awal untuk mode offline/demo
-    let appData = JSON.parse(localStorage.getItem('AyahChacha_local_data')) || {
+    let appData = JSON.parse(localStorage.getItem('PuguhJogja_local_data')) || {
       units: [
         { ID: 'UNT-1', KodeUnit: 'DT-01', Jenis: 'Dump Truck', MerkTipe: 'Hino FM 260 JD', HM_Terakhir: 3420, Status: 'Ready', Keterangan: '' },
         { ID: 'UNT-2', KodeUnit: 'EX-01', Jenis: 'Excavator', MerkTipe: 'Komatsu PC200-8', HM_Terakhir: 5110, Status: 'Ready', Keterangan: '' },
@@ -669,7 +668,7 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('AyahChacha_theme') === 'dark') {
+      if (localStorage.getItem('PuguhJogja_theme') === 'dark') {
         document.documentElement.classList.add('dark');
       }
       const today = new Date().toISOString().slice(0, 10);
@@ -699,7 +698,7 @@
     function toggleTheme() {
       const html = document.documentElement;
       html.classList.toggle('dark');
-      localStorage.setItem('AyahChacha_theme', html.classList.contains('dark') ? 'dark' : 'light');
+      localStorage.setItem('PuguhJogja_theme', html.classList.contains('dark') ? 'dark' : 'light');
     }
 
     // ==================== SHA-256 HASHING ====================
@@ -734,14 +733,14 @@
             alert(res.message || 'Login gagal!');
           }
         } else {
-          if (username === 'admin' && password === 'admin123') {
-            currentUser = { id: 'USR-01', username: 'admin', nama: 'Kepala Teknik Tambang', role: 'Admin' };
+          if (username === 'puguh999' && password === 'admin123') {
+            currentUser = { id: 'USR-01', username: 'puguh999', nama: 'Kepala Teknik Tambang', role: 'Admin' };
             enterApp(false);
-          } else if (username === 'checker' && password === 'viewer123') {
-            currentUser = { id: 'USR-02', username: 'checker', nama: 'Pengawas Lapangan', role: 'Viewer' };
+          } else if (username === 'ceck999' && password === 'viewer123') {
+            currentUser = { id: 'USR-02', username: 'ceck999', nama: 'Pengawas Lapangan', role: 'Viewer' };
             enterApp(false);
           } else {
-            alert('Login Lokal: Gunakan admin / admin123 atau checker / viewer123');
+            alert('Login Lokal: Gunakan puguh999 / admin123 atau ceck999 / viewer123');
           }
         }
       } catch (err) {
@@ -801,7 +800,7 @@
         const res = await callGAS({ action: 'getAllData' });
         if (res.success && res.data) {
           appData = res.data;
-          localStorage.setItem('AyahChacha_local_data', JSON.stringify(appData));
+          localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
           renderAll();
         }
       } catch (err) {
@@ -813,7 +812,7 @@
 
     async function saveRecordToBackend(sheetName, keyName, record) {
       appData[keyName].unshift(record);
-      localStorage.setItem('AyahChacha_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
 
       if (GAS_URL) {
@@ -830,7 +829,7 @@
       if (!confirm('Hapus data ini secara permanen?')) return;
 
       appData[keyName] = appData[keyName].filter(item => String(item.ID) !== String(id));
-      localStorage.setItem('AyahChacha_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
 
       if (GAS_URL) {
@@ -956,7 +955,7 @@
       if (!unit) return;
       const nextStatus = unit.Status === 'Ready' ? 'Breakdown' : (unit.Status === 'Breakdown' ? 'Maintenance' : 'Ready');
       unit.Status = nextStatus;
-      localStorage.setItem('AyahChacha_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
       if (GAS_URL) {
         await callGAS({ action: 'updateRecord', sheetName: 'Units', id, updates: { Status: nextStatus } });
@@ -1145,7 +1144,7 @@
       if (type === 'RITASE') {
         area.innerHTML = `
           <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
-            <b>AyahChacha LITE</b><br/>TIKET RITASE HAULING
+            <b>PuguhJogja LITE</b><br/>TIKET RITASE HAULING
           </div>
           No: ${item.ID}<br/>
           Tgl: ${item.Tanggal}<br/>
@@ -1162,7 +1161,7 @@
       } else {
         area.innerHTML = `
           <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
-            <b>AyahChacha LITE</b><br/>BUKTI PENGISIAN SOLAR
+            <b>PuguhJogja LITE</b><br/>BUKTI PENGISIAN SOLAR
           </div>
           No: ${item.ID}<br/>
           Tgl: ${item.Tanggal}<br/>
@@ -1187,14 +1186,14 @@
       const ready = appData.units.filter(u => u.Status === 'Ready').length;
       const saldo = appData.kas.reduce((a, k) => k.Tipe === 'Masuk' ? a + Number(k.Nominal || 0) : a - Number(k.Nominal || 0), 0);
 
-      const text = `*LAPORAN OPERASIONAL TAMBANG (AyahChacha)*\n` +
+      const text = `*LAPORAN OPERASIONAL TAMBANG (PuguhJogja)*\n` +
         `Tanggal: ${new Date().toLocaleDateString('id-ID')}\n\n` +
         `• Total Ritase: ${appData.ritase.length} Rit\n` +
         `• Total Produksi: ${totalTon.toLocaleString('id-ID')} Ton\n` +
         `• Pemakaian Solar: ${totalLiter.toLocaleString('id-ID')} Liter\n` +
         `• Kesiapan Unit: ${ready}/${appData.units.length} Ready\n` +
         `• Saldo Kas Site: ${fmtRp(saldo)}\n\n` +
-        `_Dikirim otomatis dari AyahChacha Lite_`;
+        `_Dikirim otomatis dari PuguhJogja Lite_`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
@@ -1232,7 +1231,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Backup_AyahChacha_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `Backup_PuguhJogja_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
     }
 
@@ -1245,7 +1244,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed.ritase || !parsed.units) throw new Error('Format file backup tidak valid');
           appData = parsed;
-          localStorage.setItem('AyahChacha_local_data', JSON.stringify(appData));
+          localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
           if (GAS_URL) {
             await callGAS({ action: 'restoreBackup', backupData: appData });
           }
@@ -1260,13 +1259,13 @@
 
     function saveSettingsGasUrl() {
       const val = document.getElementById('settingsGasUrl').value.trim();
-      localStorage.setItem('AyahChacha_gas_url', val);
+      localStorage.setItem('PuguhJogja_gas_url', val);
       refreshEndpointUI();
       alert('URL Google Apps Script disimpan. Silakan klik tombol Sync di header.');
     }
 
     function resetDefaultGasUrl() {
-      localStorage.removeItem('AyahChacha_gas_url');
+      localStorage.removeItem('PuguhJogja_gas_url');
       refreshEndpointUI();
       alert('Kembali menggunakan URL bawaan yang tertanam di index.html.');
     }
