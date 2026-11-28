@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JogjaQ Free — Sistem Manajemen Operasional Tambang</title>
+  <title>PuguhJogja Lite — Sistem Manajemen Operasional Tambang</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -60,7 +60,7 @@
             <i class="fa-solid fa-helmet-safety"></i>
           </div>
           <div>
-            <h1 class="text-xl font-bold tracking-tight">MineOps Lite</h1>
+            <h1 class="text-xl font-bold tracking-tight">PuguhJogja Lite</h1>
             <p class="text-xs text-slate-500 dark:text-slate-400">Sistem Manajemen Tambang & Fleet</p>
           </div>
         </div>
@@ -122,7 +122,7 @@
             <i class="fa-solid fa-truck-monster"></i>
           </div>
           <div>
-            <span class="font-bold text-base sm:text-lg tracking-tight">MineOps <span class="text-amber-400">Lite</span></span>
+            <span class="font-bold text-base sm:text-lg tracking-tight">PuguhJogja <span class="text-amber-400">Lite</span></span>
             <span id="connectionBadge" class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Lokal</span>
           </div>
         </div>
@@ -635,12 +635,12 @@
 
   <script>
     // ==================== STATE & INISIALISASI ====================
-    let GAS_URL = localStorage.getItem('https://script.google.com/macros/s/AKfycbyp3OifyH36N0BbBIdOZIDQtcWEH8fXxGzQzzFlDYZ7vR_DgcfkGXBpw-eu0lONeadZ/exec') || '';
+    let GAS_URL = localStorage.getItem('PuguhJogja_gas_url') || '';
     let currentUser = null;
     let tempImages = { bbmFotoPreview: '', kasFotoPreview: '' };
 
     // Data awal untuk mode offline/demo
-    let appData = JSON.parse(localStorage.getItem('mineops_local_data')) || {
+    let appData = JSON.parse(localStorage.getItem('PuguhJogja_local_data')) || {
       units: [
         { ID: 'UNT-1', KodeUnit: 'DT-01', Jenis: 'Dump Truck', MerkTipe: 'Hino FM 260 JD', HM_Terakhir: 3420, Status: 'Ready', Keterangan: '' },
         { ID: 'UNT-2', KodeUnit: 'EX-01', Jenis: 'Excavator', MerkTipe: 'Komatsu PC200-8', HM_Terakhir: 5110, Status: 'Ready', Keterangan: '' },
@@ -658,7 +658,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       // Set tema tersimpan
-      if (localStorage.getItem('mineops_theme') === 'dark') {
+      if (localStorage.getItem('PuguhJogja_theme') === 'dark') {
         document.documentElement.classList.add('dark');
       }
       // Set tanggal hari ini pada semua input date
@@ -674,7 +674,7 @@
     function toggleTheme() {
       const html = document.documentElement;
       html.classList.toggle('dark');
-      localStorage.setItem('mineops_theme', html.classList.contains('dark') ? 'dark' : 'light');
+      localStorage.setItem('PuguhJogja_theme', html.classList.contains('dark') ? 'dark' : 'light');
     }
 
     // ==================== SHA-256 HASHING ====================
@@ -694,7 +694,7 @@
       const btn = document.getElementById('btnLogin');
 
       GAS_URL = inputUrl;
-      localStorage.setItem('mineops_gas_url', GAS_URL);
+      localStorage.setItem('PuguhJogja_gas_url', GAS_URL);
       document.getElementById('settingsGasUrl').value = GAS_URL;
 
       btn.disabled = true;
@@ -781,7 +781,7 @@
         const res = await callGAS({ action: 'getAllData' });
         if (res.success && res.data) {
           appData = res.data;
-          localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+          localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
           renderAll();
         }
       } catch (err) {
@@ -793,7 +793,7 @@
 
     async function saveRecordToBackend(sheetName, keyName, record) {
       appData[keyName].unshift(record);
-      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
 
       if (GAS_URL) {
@@ -810,7 +810,7 @@
       if (!confirm('Hapus data ini secara permanen?')) return;
 
       appData[keyName] = appData[keyName].filter(item => String(item.ID) !== String(id));
-      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
 
       if (GAS_URL) {
@@ -937,7 +937,7 @@
       if (!unit) return;
       const nextStatus = unit.Status === 'Ready' ? 'Breakdown' : (unit.Status === 'Breakdown' ? 'Maintenance' : 'Ready');
       unit.Status = nextStatus;
-      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
       renderAll();
       if (GAS_URL) {
         await callGAS({ action: 'updateRecord', sheetName: 'Units', id, updates: { Status: nextStatus } });
@@ -1135,7 +1135,7 @@
       if (type === 'RITASE') {
         area.innerHTML = `
           <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
-            <b>MINEOPS LITE</b><br/>TIKET RITASE HAULING
+            <b>PuguhJogja LITE</b><br/>TIKET RITASE HAULING
           </div>
           No: ${item.ID}<br/>
           Tgl: ${item.Tanggal}<br/>
@@ -1152,7 +1152,7 @@
       } else {
         area.innerHTML = `
           <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
-            <b>MINEOPS LITE</b><br/>BUKTI PENGISIAN SOLAR
+            <b>PuguhJogja LITE</b><br/>BUKTI PENGISIAN SOLAR
           </div>
           No: ${item.ID}<br/>
           Tgl: ${item.Tanggal}<br/>
@@ -1177,14 +1177,14 @@
       const ready = appData.units.filter(u => u.Status === 'Ready').length;
       const saldo = appData.kas.reduce((a, k) => k.Tipe === 'Masuk' ? a + Number(k.Nominal || 0) : a - Number(k.Nominal || 0), 0);
 
-      const text = `*LAPORAN OPERASIONAL TAMBANG (MINEOPS)*\n` +
+      const text = `*LAPORAN OPERASIONAL TAMBANG (PuguhJogja)*\n` +
         `Tanggal: ${new Date().toLocaleDateString('id-ID')}\n\n` +
         `• Total Ritase: ${appData.ritase.length} Rit\n` +
         `• Total Produksi: ${totalTon.toLocaleString('id-ID')} Ton\n` +
         `• Pemakaian Solar: ${totalLiter.toLocaleString('id-ID')} Liter\n` +
         `• Kesiapan Unit: ${ready}/${appData.units.length} Ready\n` +
         `• Saldo Kas Site: ${fmtRp(saldo)}\n\n` +
-        `_Dikirim otomatis dari MineOps Lite_`;
+        `_Dikirim otomatis dari PuguhJogja Lite_`;
 
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
@@ -1222,7 +1222,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Backup_MineOps_${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `Backup_PuguhJogja_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
     }
 
@@ -1235,7 +1235,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed.ritase || !parsed.units) throw new Error('Format file backup tidak valid');
           appData = parsed;
-          localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+          localStorage.setItem('PuguhJogja_local_data', JSON.stringify(appData));
           if (GAS_URL) {
             await callGAS({ action: 'restoreBackup', backupData: appData });
           }
@@ -1250,7 +1250,7 @@
 
     function saveSettingsGasUrl() {
       GAS_URL = document.getElementById('settingsGasUrl').value.trim();
-      localStorage.setItem('mineops_gas_url', GAS_URL);
+      localStorage.setItem('PuguhJogja_gas_url', GAS_URL);
       alert('URL Google Apps Script disimpan. Silakan klik tombol Sync di header.');
     }
   </script>
