@@ -1,41 +1,1258 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f766e"><title>TOKO KITA — Belanja mudah</title>
-<style>
-:root{--green:#0f766e;--dark:#123b38;--mint:#e8f7f3;--ink:#18312f;--muted:#71817e;--line:#e5eeeb;--bg:#f7faf9;--orange:#f59e0b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--dark);color:white;padding:10px 5%;font-size:12px;text-align:center}.header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:20px}.logo{font-size:24px;font-weight:900;letter-spacing:-1px;color:var(--green);white-space:nowrap}.logo span{color:#f59e0b}.search{flex:1;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#f8fbfa;outline:none}.navbtn{border:0;background:var(--mint);color:var(--green);padding:12px 15px;border-radius:12px;font-weight:700}.cartbtn{background:var(--green);color:white}.hero{max-width:1200px;margin:22px auto 16px;padding:0 22px}.heroBox{background:linear-gradient(115deg,#0f766e,#155e55 65%,#e7a83c);border-radius:24px;padding:35px 38px;color:white;min-height:190px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}.hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px;letter-spacing:-1.5px}.hero p{margin:0 0 18px;color:#e4f5ef}.pill{display:inline-block;background:#ffffff24;border:1px solid #ffffff45;border-radius:30px;padding:7px 12px;font-size:12px}.hero .art{font-size:90px;filter:drop-shadow(0 10px 12px #123b3844)}.wrap{max-width:1200px;margin:auto;padding:0 22px 50px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}.sectionhead h2{font-size:21px;margin:0}.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 10px}.cat{border:1px solid var(--line);background:white;padding:9px 15px;border-radius:30px;white-space:nowrap;color:#52635f}.cat.active{background:var(--green);color:white;border-color:var(--green)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s;position:relative}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #123b3810}.photo{height:185px;background:#edf4f1;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.photo .placeholder{font-size:56px}.cardbody{padding:14px}.tag{font-size:11px;color:var(--green);background:var(--mint);padding:5px 8px;border-radius:20px}.name{font-weight:750;margin:10px 0 5px;line-height:1.35}.price{font-size:18px;color:var(--green);font-weight:850}.seller{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{border:0;border-radius:10px;padding:10px;flex:1;font-weight:700}.add{background:var(--green);color:white}.share{background:#eff6f4;color:var(--green);max-width:44px}.empty{grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);background:white;border-radius:18px}.footer{background:#103d38;color:#d7e9e4;padding:35px 22px;text-align:center}.footer strong{color:white}.modal{display:none;position:fixed;inset:0;background:#071e1ccc;z-index:20;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.panel{background:white;border-radius:22px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:23px;box-shadow:0 25px 80px #0004}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panelhead h3{margin:0;font-size:21px}.x{border:0;background:#edf4f1;border-radius:50%;width:35px;height:35px;font-size:20px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);padding:12px;border-radius:11px;outline-color:var(--green)}.primary{width:100%;border:0;background:var(--green);color:white;border-radius:12px;padding:13px;font-weight:800;margin-top:8px}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.qty button{border:0;border-radius:7px;padding:4px 9px;background:var(--mint);color:var(--green)}.muted{color:var(--muted);font-size:13px}.total{font-size:20px;font-weight:900;color:var(--green)}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:160px}}
-@media(max-width:620px){.nav{padding:12px 14px;gap:9px;flex-wrap:wrap}.logo{font-size:21px}.search{order:3;flex-basis:100%}.navbtn{padding:10px 11px;font-size:12px}.hero{padding:0 14px;margin-top:14px}.heroBox{padding:25px 22px;min-height:165px}.hero .art{font-size:60px}.wrap{padding:0 14px 35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:135px}.cardbody{padding:10px}.name{font-size:13px}.price{font-size:16px}.actions button{font-size:12px;padding:9px 5px}.sectionhead h2{font-size:18px}}
-</style></head>
-<body>
-<div class="top">✨ Selamat datang di TOKO KITA — belanja mudah, aman, dan dekat dengan Anda</div>
-<header class="header"><nav class="nav"><div class="logo">TOKO <span>KITA.</span></div><div class="search"><input id="search" placeholder="Cari produk yang kamu inginkan..." oninput="render()"></div><a class="navbtn" href="penjual.html" style="text-decoration:none">🔐 Login Penjual</a><button class="navbtn" onclick="openModal('sellerModal')">＋ Gabung Jadi Penjual</button><button class="navbtn cartbtn" onclick="openCart()">🛒 <span id="cartCount">0</span></button></nav></header>
-<section class="hero"><div class="heroBox"><div><span class="pill">PASAR ONLINE PILIHAN KITA</span><h1>Temukan yang kamu<br>butuhkan di sini.</h1><p>Produk pilihan dari penjual terpercaya.</p><button class="navbtn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Jelajahi Produk ↓</button></div><div class="art">🛍️</div></div></section>
-<main class="wrap" id="catalog"><div class="sectionhead"><h2>✨ Katalog Produk</h2><span class="muted" id="productCount"></span></div><div class="categories" id="categories"></div><div class="grid" id="products"><div class="empty">Memuat katalog produk...</div></div></main>
-<footer class="footer"><strong>TOKO KITA</strong><p>Belanja mudah, dukung usaha lokal.</p><small>© <span id="year"></span> TOKO KITA</small></footer>
-<div class="modal" id="sellerModal"><div class="panel"><div class="panelhead"><h3>🤝 Gabung Jadi Penjual</h3><button class="x" onclick="closeModal('sellerModal')">×</button></div><p class="muted">Buat akun penjual. Setelah disetujui admin dan masa aktif ditetapkan, Anda dapat login melalui halaman Penjual.</p><form id="sellerForm"><div class="field"><label>Nama lengkap / toko</label><input name="name" required></div><div class="field"><label>Nomor WhatsApp</label><input name="phone" required placeholder="08xxxxxxxxxx"></div><div class="field"><label>Alamat / kota</label><input name="address" required></div><div class="field"><label>Jenis produk</label><input name="category" required></div><div class="field"><label>Password akun penjual (minimal 6 karakter)</label><input name="password" type="password" minlength="6" required autocomplete="new-password"></div><div class="field"><label>Catatan (opsional)</label><textarea name="note" rows="2"></textarea></div><button class="primary">Daftar sebagai Penjual</button></form></div></div>
-<div class="modal" id="cartModal"><div class="panel"><div class="panelhead"><h3>🛒 Keranjang Belanja</h3><button class="x" onclick="closeModal('cartModal')">×</button></div><div id="cartItems"></div><div class="row"><strong>Total</strong><span class="total" id="cartTotal">Rp0</span></div><h3 style="margin:20px 0 5px">Data Pemesan</h3><form id="checkoutForm"><div class="field"><label>Nama pembeli</label><input name="name" required></div><div class="field"><label>Nomor WhatsApp</label><input name="phone" required></div><div class="field"><label>Alamat pengiriman / catatan</label><textarea name="address" rows="2" required></textarea></div><button class="primary">Buat Pesanan & Lanjut WhatsApp</button></form><p class="notice">Pesanan akan dicatat dan WhatsApp admin akan terbuka untuk mengirim detail pesanan. Pembayaran mengikuti konfirmasi admin.</p></div></div>
-<script>
-const API='PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
-let products=[],cart=JSON.parse(localStorage.getItem('tk_cart')||'[]'),category='Semua',settings={adminPhone:'6289653135369',bankName:'Bank Central Asia',bankAccount:'0374573507',bankHolder:'Tri Puguh Santoso'};
-const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
-function api(action,data={}){return new Promise((resolve,reject)=>{if(!API.startsWith('https://script.google.com'))return reject(Error('URL Apps Script belum diatur.'));let cb='tkcb'+Date.now()+Math.floor(Math.random()*1000),s=document.createElement('script'),timer=setTimeout(()=>{cleanup();reject(Error('Server tidak merespons.'))},18000);function cleanup(){delete window[cb];s.remove();clearTimeout(timer)}window[cb]=r=>{cleanup();r.ok?resolve(r.data):reject(Error(r.error||'Terjadi kesalahan'))};s.onerror=()=>{cleanup();reject(Error('Gagal menghubungi server'))};s.src=API+'?action='+encodeURIComponent(action)+'&data='+encodeURIComponent(JSON.stringify(data))+'&callback='+cb;document.body.appendChild(s)})}
-function cleanPhone(phone){let n=String(phone||'').replace(/\D/g,'');if(n.startsWith('0062'))n=n.slice(2);if(n.startsWith('0'))n='62'+n.slice(1);else if(n.startsWith('8'))n='62'+n;return n}
-function wa(phone,msg){let n=cleanPhone(phone);if(!n||n.length<10){alert('Nomor WhatsApp tidak valid. Gunakan format 628xxxxxxxxxx.');return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank')}
-function load(){document.getElementById('year').textContent=new Date().getFullYear();api('catalog').then(d=>{products=d.products||[];settings=d.settings||settings;render()}).catch(e=>{document.getElementById('products').innerHTML='<div class="empty">Katalog belum dapat dimuat. Pastikan URL Apps Script sudah dipasang dan deployment dapat diakses.</div>';console.error(e)})}
-function render(){let q=(document.getElementById('search').value||'').toLowerCase(),cats=['Semua',...new Set(products.map(p=>p.category).filter(Boolean))];document.getElementById('categories').innerHTML=cats.map(c=>`<button class="cat ${category===c?'active':''}" onclick="category=${JSON.stringify(c)};render()">${esc(c)}</button>`).join('');let list=products.filter(p=>(category==='Semua'||p.category===category)&&(`${p.name} ${p.category} ${p.description||''} ${p.sellerName||''}`).toLowerCase().includes(q));document.getElementById('productCount').textContent=list.length+' produk';document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.parentNode.innerHTML='<div class=placeholder>📦</div>'">`:'<div class="placeholder">📦</div>'}</div><div class="cardbody"><span class="tag">${esc(p.category||'Produk')}</span><div class="name">${esc(p.name)}</div><div class="price">${rupiah(p.price)}</div><div class="seller">oleh ${esc(p.sellerName||'TOKO KITA')}</div><div class="actions"><button class="add" onclick="addCart('${esc(p.id)}')">＋ Keranjang</button><button class="share" title="Bagikan" onclick="shareProduct('${esc(p.id)}')">↗</button></div></div></article>`).join(''):'<div class="empty">Produk tidak ditemukan. Coba kata kunci lain.</div>'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addCart(id){let p=products.find(x=>String(x.id)===String(id));if(!p)return;let i=cart.find(x=>String(x.id)===String(id));i?i.qty++:cart.push({...p,qty:1});saveCart();toast('Produk ditambahkan ke keranjang')}
-function saveCart(){localStorage.setItem('tk_cart',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
-function shareProduct(id){let p=products.find(x=>String(x.id)===String(id));let url=location.href.split('#')[0]+'#produk-'+id;let data={title:p.name,text:p.name+' — '+rupiah(p.price)+' | TOKO KITA',url};if(navigator.share)navigator.share(data).catch(()=>{});else navigator.clipboard?.writeText(data.text+' '+url).then(()=>toast('Link produk disalin'))}
-function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
-function openCart(){drawCart();openModal('cartModal')}
-function drawCart(){let el=document.getElementById('cartItems');el.innerHTML=cart.length?cart.map(p=>`<div class="row"><div style="flex:1"><b>${esc(p.name)}</b><div class="muted">${rupiah(p.price)} × ${p.qty}</div></div><div class="qty"><button onclick="changeQty('${esc(p.id)}',-1)">−</button> ${p.qty} <button onclick="changeQty('${esc(p.id)}',1)">+</button></div></div>`).join(''):'<p class="muted">Keranjang masih kosong.</p>';document.getElementById('cartTotal').textContent=rupiah(cart.reduce((a,p)=>a+Number(p.price)*p.qty,0))}
-function changeQty(id,n){let p=cart.find(x=>String(x.id)===String(id));if(p){p.qty+=n;if(p.qty<=0)cart=cart.filter(x=>x!==p)}saveCart();drawCart()}
-document.getElementById('sellerForm').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.phone=cleanPhone(d.phone);try{let reg=await api('registerSeller',d);wa(settings.adminPhone,`PENDAFTARAN PENJUAL TOKO KITA\nKode toko: ${reg.storeCode||'-'}\nNama: ${d.name}\nWhatsApp: ${d.phone}\nAlamat: ${d.address}\nJenis produk: ${d.category}\nCatatan: ${d.note||'-'}\n\nMohon konfirmasi pendaftaran saya.`);closeModal('sellerModal');e.target.reset()}catch(err){alert(err.message)}};
-document.getElementById('checkoutForm').onsubmit=async e=>{e.preventDefault();if(!cart.length)return alert('Keranjang masih kosong.');let buyer=Object.fromEntries(new FormData(e.target));buyer.phone=cleanPhone(buyer.phone);let items=cart.map(p=>({productId:p.id,name:p.name,price:Number(p.price),qty:p.qty,subtotal:Number(p.price)*p.qty,sellerName:p.sellerName||''})),total=items.reduce((a,p)=>a+p.subtotal,0);try{let r=await api('createOrder',{buyer,items,total});let msg=`PESANAN TOKO KITA #${r.orderId}\nNama: ${buyer.name}\nWhatsApp: ${buyer.phone}\nAlamat: ${buyer.address}\n\n${items.map(x=>`${x.name} x${x.qty} = ${rupiah(x.subtotal)}`).join('\n')}\n\nTOTAL: ${rupiah(total)}\nMohon konfirmasi pesanan dan cara pembayaran.`;cart=[];saveCart();e.target.reset();closeModal('cartModal');wa(settings.adminPhone,msg);toast('Pesanan tersimpan. Lanjutkan di WhatsApp.')}catch(err){alert(err.message)}};
-function toast(t){let n=document.createElement('div');n.textContent=t;n.style='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#123b38;color:white;padding:12px 18px;border-radius:12px;z-index:50;box-shadow:0 8px 30px #0003';document.body.appendChild(n);setTimeout(()=>n.remove(),2400)}
-saveCart();load();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MineOps Lite — Sistem Manajemen Operasional Tambang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- SheetJS (Excel Export) & jsPDF (PDF Export) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mine: {
+              amber: '#f59e0b',
+              dark: '#0f172a',
+              card: '#1e293b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #thermalPrintArea, #thermalPrintArea * { visibility: visible; }
+      #thermalPrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 58mm;
+        padding: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 11px;
+        color: #000;
+        background: #fff;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- ==================== AREA CETAK STRUK THERMAL ==================== -->
+  <div id="thermalPrintArea" class="hidden"></div>
+
+  <!-- ==================== HALAMAN LOGIN (MANUAL INPUT) ==================== -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center text-xl font-bold shadow">
+            <i class="fa-solid fa-helmet-safety"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold tracking-tight">MineOps Lite</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sistem Manajemen Tambang & Fleet</p>
+          </div>
+        </div>
+        <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-amber-400" title="Ganti Tema">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:inline"></i>
+        </button>
+      </div>
+
+      <!-- Konfigurasi URL GAS -->
+      <div class="mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700">
+        <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
+          <i class="fa-solid fa-link mr-1"></i> URL Google Apps Script (Opsional / Kosongkan untuk Mode Lokal)
+        </label>
+        <input type="text" id="gasUrlInput" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 focus:outline-none focus:border-amber-500" />
+      </div>
+
+      <!-- Form Login Tanpa Autofill -->
+      <form id="loginForm" autocomplete="off" onsubmit="handleLogin(event)" class="space-y-4">
+        <!-- Umpan anti-autofill browser -->
+        <input type="text" style="display:none" />
+        <input type="password" style="display:none" />
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Username</label>
+          <input type="text" id="loginUser" name="mine_user_manual" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" required
+            placeholder="Masukkan username (default: admin)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Password</label>
+          <input type="password" id="loginPass" name="mine_pass_manual" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" required
+            placeholder="Masukkan password (default: admin123)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <button type="submit" id="btnLogin"
+          class="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk ke Sistem
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex justify-between">
+        <span>Admin: <b>admin / admin123</b></span>
+        <span>Checker: <b>checker / viewer123</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA ==================== -->
+  <div id="appView" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 border-b border-slate-800 shadow">
+      <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-truck-monster"></i>
+          </div>
+          <div>
+            <span class="font-bold text-base sm:text-lg tracking-tight">MineOps <span class="text-amber-400">Lite</span></span>
+            <span id="connectionBadge" class="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Lokal</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="userInfoBadge" class="hidden sm:inline-block text-xs bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700"></span>
+          <button onclick="syncData()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 text-sm" title="Sinkronisasi Data">
+            <i id="syncIcon" class="fa-solid fa-rotate"></i>
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm" title="Ganti Tema">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">
+            <i class="fa-solid fa-power-off sm:mr-1"></i><span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="bg-slate-800/90 border-t border-slate-700 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex space-x-1 sm:space-x-2 text-xs sm:text-sm font-medium">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3 py-3 border-b-2 border-amber-500 text-amber-400 whitespace-nowrap">
+            <i class="fa-solid fa-chart-pie mr-1.5"></i>Dashboard
+          </button>
+          <button onclick="switchTab('ritase')" data-tab="ritase" class="nav-btn px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-truck-ramp-box mr-1.5"></i>Produksi & Ritase
+          </button>
+          <button onclick="switchTab('bbm')" data-tab="bbm" class="nav-btn px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-gas-pump mr-1.5"></i>BBM / Solar
+          </button>
+          <button onclick="switchTab('units')" data-tab="units" class="nav-btn px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-tractor mr-1.5"></i>Unit & Alat Berat
+          </button>
+          <button onclick="switchTab('absensi')" data-tab="absensi" class="nav-btn px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-clipboard-user mr-1.5"></i>Absensi & Shift
+          </button>
+          <button onclick="switchTab('kas')" data-tab="kas" class="nav-btn px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-wallet mr-1.5"></i>Arus Kas Site
+          </button>
+          <button onclick="switchTab('pengaturan')" data-tab="pengaturan" class="nav-btn admin-only px-3 py-3 border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-gear mr-1.5"></i>Backup & Sistem
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold">Ringkasan Operasional Tambang</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Monitoring produksi ritase, tonase, konsumsi BBM, dan kesiapan unit.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="sendWhatsAppReport()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Kirim Rekap WA
+            </button>
+            <button onclick="exportAllExcel()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-file-excel"></i> Export Excel
+            </button>
+            <button onclick="exportSummaryPDF()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i> Laporan PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase text-slate-400">Total Produksi</span>
+              <span class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center"><i class="fa-solid fa-mountain"></i></span>
+            </div>
+            <div class="mt-3 text-2xl font-bold" id="kpiTonase">0 Ton</div>
+            <div class="text-xs text-slate-500 mt-1" id="kpiRitaseCount">0 Ritase tercatat</div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase text-slate-400">Konsumsi Solar</span>
+              <span class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-gas-pump"></i></span>
+            </div>
+            <div class="mt-3 text-2xl font-bold" id="kpiSolar">0 Liter</div>
+            <div class="text-xs text-slate-500 mt-1" id="kpiSolarBiaya">Rp 0</div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase text-slate-400">Kesiapan Alat (PA)</span>
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-truck-front"></i></span>
+            </div>
+            <div class="mt-3 text-2xl font-bold" id="kpiUnitReady">0 / 0 Unit</div>
+            <div class="text-xs text-rose-500 mt-1" id="kpiUnitBreakdown">0 Breakdown</div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase text-slate-400">Saldo Kas Site</span>
+              <span class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-500 flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></span>
+            </div>
+            <div class="mt-3 text-2xl font-bold" id="kpiSaldoKas">Rp 0</div>
+            <div class="text-xs text-slate-500 mt-1">Arus kas operasional lapangan</div>
+          </div>
+        </div>
+
+        <!-- Tabel Ringkasan Ritase Terbaru & Status Unit -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+            <h3 class="font-bold text-sm mb-3"><i class="fa-solid fa-clock-rotate-left text-amber-500 mr-1.5"></i>5 Ritase Hauling Terbaru</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                  <tr>
+                    <th class="p-2.5">Tanggal</th>
+                    <th class="p-2.5">Unit</th>
+                    <th class="p-2.5">Material</th>
+                    <th class="p-2.5">Rute</th>
+                    <th class="p-2.5 text-right">Tonase</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentRitase" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 shadow-sm">
+            <h3 class="font-bold text-sm mb-3"><i class="fa-solid fa-screwdriver-wrench text-amber-500 mr-1.5"></i>Status Armada & Alat Berat</h3>
+            <div id="dashUnitStatusList" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: PRODUKSI & RITASE ==================== -->
+      <section id="tab-ritase" class="tab-content hidden space-y-6">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-plus-circle text-amber-500 mr-1.5"></i>Input Catatan Ritase Hauling</h3>
+          <form onsubmit="addRitase(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-medium mb-1">Tanggal</label>
+              <input type="date" id="ritTanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Shift</label>
+              <select id="ritShift" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Shift 1 (Pagi)">Shift 1 (Pagi)</option>
+                <option value="Shift 2 (Malam)">Shift 2 (Malam)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Kode Unit (Dump Truck)</label>
+              <input type="text" id="ritUnit" list="unitDatalist" required placeholder="Contoh: DT-01" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Operator</label>
+              <input type="text" id="ritOperator" required placeholder="Nama driver" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Jenis Material</label>
+              <select id="ritMaterial" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Batubara (Coal)">Batubara (Coal)</option>
+                <option value="Overburden (OB)">Overburden (OB)</option>
+                <option value="Nikel Ore">Nikel Ore</option>
+                <option value="Batu Split / Andesit">Batu Split / Andesit</option>
+                <option value="Pasir Silika">Pasir Silika</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Asal Pit / Front</label>
+              <input type="text" id="ritAsal" required placeholder="Contoh: PIT Utara Blok A" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Tujuan (Stockpile/Jetty)</label>
+              <input type="text" id="ritTujuan" required placeholder="Contoh: ROM Stockpile 1" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Muatan (Ton)</label>
+              <input type="number" step="0.01" id="ritTonase" required placeholder="28.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-medium mb-1">Catatan / No. Tiket Timbangan</label>
+              <input type="text" id="ritCatatan" placeholder="Opsional: No DO / kondisi jalan" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow">
+                <i class="fa-solid fa-save mr-1"></i> Simpan Ritase
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Riwayat Ritase -->
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="font-bold text-sm">Log Produksi & Ritase</h3>
+            <span class="text-xs text-slate-400">Klik ikon printer untuk cetak tiket thermal</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="p-2.5">ID / Tgl</th>
+                  <th class="p-2.5">Unit & Operator</th>
+                  <th class="p-2.5">Material</th>
+                  <th class="p-2.5">Pit -> Tujuan</th>
+                  <th class="p-2.5 text-right">Tonase</th>
+                  <th class="p-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableRitase" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: BBM / SOLAR ==================== -->
+      <section id="tab-bbm" class="tab-content hidden space-y-6">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-gas-pump text-blue-500 mr-1.5"></i>Input Pengisian Solar (Fuel Log)</h3>
+          <form onsubmit="addBBM(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-medium mb-1">Tanggal</label>
+              <input type="date" id="bbmTanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Kode Unit</label>
+              <input type="text" id="bbmUnit" list="unitDatalist" required placeholder="Contoh: EX-02" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Hour Meter (HM) / KM</label>
+              <input type="number" step="0.1" id="bbmHM" required placeholder="4520.5" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Jumlah Solar (Liter)</label>
+              <input type="number" step="0.1" id="bbmLiter" required placeholder="150" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Harga per Liter (Rp)</label>
+              <input type="number" id="bbmHarga" value="14500" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Petugas Fuel Truck</label>
+              <input type="text" id="bbmPetugas" required placeholder="Nama petugas" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1"><i class="fa-solid fa-camera mr-1"></i>Foto Flowmeter / Nota (Kamera HP)</label>
+              <input type="file" id="bbmFoto" accept="image/*" capture="environment" onchange="previewCompressImage(this, 'bbmFotoPreview')"
+                class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-500/15 file:text-blue-600 dark:file:text-blue-400" />
+              <img id="bbmFotoPreview" class="hidden mt-2 h-16 rounded-lg object-cover border" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow">
+                <i class="fa-solid fa-save mr-1"></i> Catat BBM
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-sm mb-3">Riwayat Konsumsi BBM Unit</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="p-2.5">Tanggal</th>
+                  <th class="p-2.5">Unit & HM</th>
+                  <th class="p-2.5 text-right">Volume</th>
+                  <th class="p-2.5 text-right">Total Biaya</th>
+                  <th class="p-2.5 text-center">Bukti</th>
+                  <th class="p-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableBBM" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: UNIT & ALAT BERAT ==================== -->
+      <section id="tab-units" class="tab-content hidden space-y-6">
+        <div class="admin-only bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-tractor text-emerald-500 mr-1.5"></i>Tambah Armada / Alat Berat</h3>
+          <form onsubmit="addUnit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-medium mb-1">Kode Unit</label>
+              <input type="text" id="unitKode" required placeholder="DT-01 / EX-01" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Kategori</label>
+              <select id="unitJenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Dump Truck">Dump Truck (DT)</option>
+                <option value="Excavator">Excavator (EX)</option>
+                <option value="Bulldozer">Bulldozer (DZ)</option>
+                <option value="Wheel Loader">Wheel Loader</option>
+                <option value="Sarana / LV">Sarana / Light Vehicle</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Merk & Tipe</label>
+              <input type="text" id="unitMerk" required placeholder="Komatsu PC200 / Hino 500" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">HM / KM Awal</label>
+              <input type="number" id="unitHM" value="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow">
+                <i class="fa-solid fa-plus mr-1"></i> Daftarkan Unit
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-sm mb-3">Daftar Armada & Status Kesiapan</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="p-2.5">Kode Unit</th>
+                  <th class="p-2.5">Jenis & Tipe</th>
+                  <th class="p-2.5 text-right">HM Terakhir</th>
+                  <th class="p-2.5">Status</th>
+                  <th class="p-2.5 text-center">Ubah Status / Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableUnits" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ABSENSI & SHIFT ==================== -->
+      <section id="tab-absensi" class="tab-content hidden space-y-6">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-user-check text-amber-500 mr-1.5"></i>Input Absensi Operator & Kru Site</h3>
+          <form onsubmit="addAbsensi(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-medium mb-1">Tanggal</label>
+              <input type="date" id="absTanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Nama Karyawan</label>
+              <input type="text" id="absNama" required placeholder="Nama operator/mekanik" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Jabatan</label>
+              <select id="absJabatan" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Operator Alat Berat">Operator Alat Berat</option>
+                <option value="Driver Dump Truck">Driver Dump Truck</option>
+                <option value="Mekanik">Mekanik</option>
+                <option value="Checker / Pengawas">Checker / Pengawas</option>
+                <option value="HSE / Safety">HSE / Safety</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Status Kehadiran</label>
+              <select id="absStatus" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Hadir (Shift 1)">Hadir (Shift 1)</option>
+                <option value="Hadir (Shift 2)">Hadir (Shift 2)</option>
+                <option value="Standby">Standby</option>
+                <option value="Cuti Roster">Cuti Roster</option>
+                <option value="Sakit / Izin">Sakit / Izin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Jam Lembur (Overtime)</label>
+              <input type="number" step="0.5" id="absLembur" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium mb-1">Keterangan / Unit Dipegang</label>
+              <input type="text" id="absKet" placeholder="Contoh: Pegang EX-01 Blok B" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow">
+                <i class="fa-solid fa-check mr-1"></i> Simpan Absensi
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-sm mb-3">Rekap Kehadiran Lapangan</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="p-2.5">Tanggal</th>
+                  <th class="p-2.5">Nama & Jabatan</th>
+                  <th class="p-2.5">Status</th>
+                  <th class="p-2.5 text-center">Lembur</th>
+                  <th class="p-2.5">Keterangan</th>
+                  <th class="p-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableAbsensi" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: ARUS KAS SITE ==================== -->
+      <section id="tab-kas" class="tab-content hidden space-y-6">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-base mb-4"><i class="fa-solid fa-money-bill-transfer text-purple-500 mr-1.5"></i>Catat Transaksi Kas Operasional Site</h3>
+          <form onsubmit="addKas(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-medium mb-1">Tanggal</label>
+              <input type="date" id="kasTanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Jenis Transaksi</label>
+              <select id="kasTipe" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Keluar">Pengeluaran Site (-)</option>
+                <option value="Masuk">Drop Dana / Pemasukan (+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Kategori</label>
+              <select id="kasKategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <option value="Sparepart & Oli">Sparepart & Oli</option>
+                <option value="Logistik & Konsumsi">Logistik & Konsumsi Camp</option>
+                <option value="Koordinasi & Retribusi">Koordinasi & Retribusi Jalan</option>
+                <option value="Upah Harian / Premi">Upah Harian / Premi</option>
+                <option value="Drop Dana Pusat">Drop Dana Kantor Pusat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1">Nominal (Rp)</label>
+              <input type="number" id="kasNominal" required placeholder="500000" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium mb-1">Keterangan Transaksi</label>
+              <input type="text" id="kasDeskripsi" required placeholder="Contoh: Beli selang hidrolik EX-01" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1"><i class="fa-solid fa-camera mr-1"></i>Foto Nota / Kuitansi</label>
+              <input type="file" id="kasFoto" accept="image/*" capture="environment" onchange="previewCompressImage(this, 'kasFotoPreview')"
+                class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-purple-500/15 file:text-purple-600 dark:file:text-purple-400" />
+              <img id="kasFotoPreview" class="hidden mt-2 h-16 rounded-lg object-cover border" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow">
+                <i class="fa-solid fa-save mr-1"></i> Simpan Kas
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+          <h3 class="font-bold text-sm mb-3">Buku Kas Lapangan</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 dark:bg-slate-900/60 text-slate-500 uppercase">
+                <tr>
+                  <th class="p-2.5">Tanggal</th>
+                  <th class="p-2.5">Kategori</th>
+                  <th class="p-2.5">Keterangan</th>
+                  <th class="p-2.5 text-right">Nominal</th>
+                  <th class="p-2.5 text-center">Nota</th>
+                  <th class="p-2.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tableKas" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: BACKUP & SISTEM (ADMIN ONLY) ==================== -->
+      <section id="tab-pengaturan" class="tab-content hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <h3 class="font-bold text-base"><i class="fa-solid fa-database text-amber-500 mr-1.5"></i>Backup & Restore Database Lokal</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Unduh seluruh data operasional ke file JSON sebagai cadangan darurat, atau pulihkan data dari file backup.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="downloadBackupJSON()" class="px-4 py-2.5 bg-slate-800 dark:bg-slate-700 text-white text-xs font-semibold rounded-xl hover:bg-slate-700">
+                <i class="fa-solid fa-download mr-1.5"></i> Download Backup (.JSON)
+              </button>
+              <label class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl cursor-pointer">
+                <i class="fa-solid fa-upload mr-1.5"></i> Restore dari File (.JSON)
+                <input type="file" accept=".json" onchange="restoreBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+            <h3 class="font-bold text-base"><i class="fa-solid fa-server text-blue-500 mr-1.5"></i>Koneksi Google Apps Script</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ubah URL Web App Google Apps Script jika Anda memindahkan database spreadsheet.</p>
+            <div class="flex gap-2">
+              <input type="text" id="settingsGasUrl" class="flex-1 text-xs px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button onclick="saveSettingsGasUrl()" class="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal Preview Foto -->
+  <div id="photoModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <img id="photoModalImg" class="max-h-[85vh] max-w-full rounded-xl shadow-2xl border-2 border-white" />
+  </div>
+
+  <!-- Datalist Kode Unit Otomatis -->
+  <datalist id="unitDatalist"></datalist>
+
+  <script>
+    // ==================== STATE & INISIALISASI ====================
+    let GAS_URL = localStorage.getItem('mineops_gas_url') || '';
+    let currentUser = null;
+    let tempImages = { bbmFotoPreview: '', kasFotoPreview: '' };
+
+    // Data awal untuk mode offline/demo
+    let appData = JSON.parse(localStorage.getItem('mineops_local_data')) || {
+      units: [
+        { ID: 'UNT-1', KodeUnit: 'DT-01', Jenis: 'Dump Truck', MerkTipe: 'Hino FM 260 JD', HM_Terakhir: 3420, Status: 'Ready', Keterangan: '' },
+        { ID: 'UNT-2', KodeUnit: 'EX-01', Jenis: 'Excavator', MerkTipe: 'Komatsu PC200-8', HM_Terakhir: 5110, Status: 'Ready', Keterangan: '' },
+        { ID: 'UNT-3', KodeUnit: 'DT-02', Jenis: 'Dump Truck', MerkTipe: 'Mitsubishi Fuso FN', HM_Terakhir: 2890, Status: 'Breakdown', Keterangan: 'Ganti kampas kopling' }
+      ],
+      ritase: [
+        { ID: 'RIT-101', Tanggal: new Date().toISOString().slice(0,10), Shift: 'Shift 1 (Pagi)', KodeUnit: 'DT-01', Operator: 'Budi Santoso', Material: 'Batubara (Coal)', Asal_Pit: 'PIT Utara', Tujuan_Stockpile: 'Stockpile A', Tonase: 28.5, Catatan: 'DO-001' }
+      ],
+      bbm: [],
+      absensi: [],
+      kas: [
+        { ID: 'KAS-101', Tanggal: new Date().toISOString().slice(0,10), Tipe: 'Masuk', Kategori: 'Drop Dana Pusat', Deskripsi: 'Kas operasional awal minggu', Nominal: 15000000, FotoNota: '' }
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set tema tersimpan
+      if (localStorage.getItem('mineops_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      // Set tanggal hari ini pada semua input date
+      const today = new Date().toISOString().slice(0, 10);
+      ['ritTanggal', 'bbmTanggal', 'absTanggal', 'kasTanggal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+      document.getElementById('gasUrlInput').value = GAS_URL;
+      document.getElementById('settingsGasUrl').value = GAS_URL;
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('mineops_theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // ==================== SHA-256 HASHING ====================
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // ==================== AUTENTIKASI ====================
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const inputUrl = document.getElementById('gasUrlInput').value.trim();
+      const btn = document.getElementById('btnLogin');
+
+      GAS_URL = inputUrl;
+      localStorage.setItem('mineops_gas_url', GAS_URL);
+      document.getElementById('settingsGasUrl').value = GAS_URL;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi...';
+
+      try {
+        const passwordHash = await sha256(password);
+
+        if (GAS_URL) {
+          const res = await callGAS({ action: 'login', username, passwordHash });
+          if (res.success) {
+            currentUser = res.user;
+            enterApp(true);
+            await syncData();
+          } else {
+            alert(res.message || 'Login gagal!');
+          }
+        } else {
+          // Mode Lokal / Demo
+          if (username === 'admin' && password === 'admin123') {
+            currentUser = { id: 'USR-01', username: 'admin', nama: 'Kepala Teknik Tambang', role: 'Admin' };
+            enterApp(false);
+          } else if (username === 'checker' && password === 'viewer123') {
+            currentUser = { id: 'USR-02', username: 'checker', nama: 'Pengawas Lapangan', role: 'Viewer' };
+            enterApp(false);
+          } else {
+            alert('Login Lokal: Gunakan admin / admin123 atau checker / viewer123');
+          }
+        }
+      } catch (err) {
+        alert('Gagal terhubung ke server: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Masuk ke Sistem';
+      }
+    }
+
+    function enterApp(isCloud) {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      document.getElementById('userInfoBadge').textContent = `${currentUser.nama} (${currentUser.role})`;
+
+      const badge = document.getElementById('connectionBadge');
+      if (isCloud) {
+        badge.textContent = 'Google Sheets Cloud';
+        badge.className = 'ml-2 text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30';
+      } else {
+        badge.textContent = 'Mode Lokal';
+      }
+
+      // Kontrol akses Admin vs Viewer
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = currentUser.role === 'Admin' ? '' : 'none';
+      });
+
+      renderAll();
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById('loginUser').value = '';
+      document.getElementById('loginPass').value = '';
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    // ==================== KOMUNIKASI API GAS ====================
+    async function callGAS(payload) {
+      const response = await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return await response.json();
+    }
+
+    async function syncData() {
+      if (!GAS_URL) {
+        renderAll();
+        return;
+      }
+      const icon = document.getElementById('syncIcon');
+      icon.classList.add('fa-spin');
+      try {
+        const res = await callGAS({ action: 'getAllData' });
+        if (res.success && res.data) {
+          appData = res.data;
+          localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+          renderAll();
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        icon.classList.remove('fa-spin');
+      }
+    }
+
+    async function saveRecordToBackend(sheetName, keyName, record) {
+      appData[keyName].unshift(record);
+      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      renderAll();
+
+      if (GAS_URL) {
+        const res = await callGAS({ action: 'addRecord', sheetName, record });
+        if (!res.success) alert('Peringatan sinkronisasi cloud: ' + res.message);
+      }
+    }
+
+    async function deleteRecord(sheetName, keyName, id) {
+      if (currentUser.role !== 'Admin') {
+        alert('Hanya Admin yang dapat menghapus data.');
+        return;
+      }
+      if (!confirm('Hapus data ini secara permanen?')) return;
+
+      appData[keyName] = appData[keyName].filter(item => String(item.ID) !== String(id));
+      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      renderAll();
+
+      if (GAS_URL) {
+        await callGAS({ action: 'deleteRecord', sheetName, id });
+      }
+    }
+
+    // ==================== NAVIGASI TAB ====================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('border-amber-500', 'text-amber-400');
+          btn.classList.remove('border-transparent', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-amber-500', 'text-amber-400');
+          btn.classList.add('border-transparent', 'text-slate-300');
+        }
+      });
+    }
+
+    // ==================== KOMPRESI FOTO KAMERA HP ====================
+    function previewCompressImage(input, previewId) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 600;
+          const scale = maxW / img.width;
+          canvas.width = maxW;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+          tempImages[previewId] = compressedBase64;
+          const prevEl = document.getElementById(previewId);
+          prevEl.src = compressedBase64;
+          prevEl.classList.remove('hidden');
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showPhotoModal(src) {
+      if (!src) return;
+      document.getElementById('photoModalImg').src = src;
+      document.getElementById('photoModal').classList.remove('hidden');
+    }
+
+    // ==================== HANDLER TAMBAH DATA ====================
+    async function addRitase(e) {
+      e.preventDefault();
+      const record = {
+        ID: 'RIT-' + Date.now().toString().slice(-5),
+        Tanggal: document.getElementById('ritTanggal').value,
+        Shift: document.getElementById('ritShift').value,
+        KodeUnit: document.getElementById('ritUnit').value.toUpperCase(),
+        Operator: document.getElementById('ritOperator').value,
+        Material: document.getElementById('ritMaterial').value,
+        Asal_Pit: document.getElementById('ritAsal').value,
+        Tujuan_Stockpile: document.getElementById('ritTujuan').value,
+        Tonase: parseFloat(document.getElementById('ritTonase').value) || 0,
+        Catatan: document.getElementById('ritCatatan').value
+      };
+      await saveRecordToBackend('Ritase', 'ritase', record);
+      e.target.reset();
+      document.getElementById('ritTanggal').value = new Date().toISOString().slice(0, 10);
+    }
+
+    async function addBBM(e) {
+      e.preventDefault();
+      const liter = parseFloat(document.getElementById('bbmLiter').value) || 0;
+      const harga = parseFloat(document.getElementById('bbmHarga').value) || 0;
+      const hm = parseFloat(document.getElementById('bbmHM').value) || 0;
+      const kodeUnit = document.getElementById('bbmUnit').value.toUpperCase();
+
+      const record = {
+        ID: 'BBM-' + Date.now().toString().slice(-5),
+        Tanggal: document.getElementById('bbmTanggal').value,
+        KodeUnit: kodeUnit,
+        HM_Isi: hm,
+        Liter: liter,
+        HargaPerLiter: harga,
+        TotalBiaya: liter * harga,
+        Petugas: document.getElementById('bbmPetugas').value,
+        FotoBukti: tempImages.bbmFotoPreview || ''
+      };
+
+      // Update HM lokal
+      const u = appData.units.find(x => x.KodeUnit === kodeUnit);
+      if (u && hm > Number(u.HM_Terakhir)) u.HM_Terakhir = hm;
+
+      await saveRecordToBackend('BBM', 'bbm', record);
+      e.target.reset();
+      tempImages.bbmFotoPreview = '';
+      document.getElementById('bbmFotoPreview').classList.add('hidden');
+      document.getElementById('bbmTanggal').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('bbmHarga').value = 14500;
+    }
+
+    async function addUnit(e) {
+      e.preventDefault();
+      const record = {
+        ID: 'UNT-' + Date.now().toString().slice(-4),
+        KodeUnit: document.getElementById('unitKode').value.toUpperCase(),
+        Jenis: document.getElementById('unitJenis').value,
+        MerkTipe: document.getElementById('unitMerk').value,
+        HM_Terakhir: parseFloat(document.getElementById('unitHM').value) || 0,
+        Status: 'Ready',
+        Keterangan: ''
+      };
+      await saveRecordToBackend('Units', 'units', record);
+      e.target.reset();
+    }
+
+    async function toggleUnitStatus(id) {
+      const unit = appData.units.find(u => u.ID === id);
+      if (!unit) return;
+      const nextStatus = unit.Status === 'Ready' ? 'Breakdown' : (unit.Status === 'Breakdown' ? 'Maintenance' : 'Ready');
+      unit.Status = nextStatus;
+      localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+      renderAll();
+      if (GAS_URL) {
+        await callGAS({ action: 'updateRecord', sheetName: 'Units', id, updates: { Status: nextStatus } });
+      }
+    }
+
+    async function addAbsensi(e) {
+      e.preventDefault();
+      const record = {
+        ID: 'ABS-' + Date.now().toString().slice(-5),
+        Tanggal: document.getElementById('absTanggal').value,
+        NamaKaryawan: document.getElementById('absNama').value,
+        Jabatan: document.getElementById('absJabatan').value,
+        Shift: document.getElementById('absStatus').value,
+        StatusHadir: document.getElementById('absStatus').value,
+        LemburJam: parseFloat(document.getElementById('absLembur').value) || 0,
+        Keterangan: document.getElementById('absKet').value
+      };
+      await saveRecordToBackend('Absensi', 'absensi', record);
+      e.target.reset();
+      document.getElementById('absTanggal').value = new Date().toISOString().slice(0, 10);
+    }
+
+    async function addKas(e) {
+      e.preventDefault();
+      const record = {
+        ID: 'KAS-' + Date.now().toString().slice(-5),
+        Tanggal: document.getElementById('kasTanggal').value,
+        Tipe: document.getElementById('kasTipe').value,
+        Kategori: document.getElementById('kasKategori').value,
+        Deskripsi: document.getElementById('kasDeskripsi').value,
+        Nominal: parseFloat(document.getElementById('kasNominal').value) || 0,
+        FotoNota: tempImages.kasFotoPreview || ''
+      };
+      await saveRecordToBackend('Kas', 'kas', record);
+      e.target.reset();
+      tempImages.kasFotoPreview = '';
+      document.getElementById('kasFotoPreview').classList.add('hidden');
+      document.getElementById('kasTanggal').value = new Date().toISOString().slice(0, 10);
+    }
+
+    // ==================== RENDER TAMPILAN ====================
+    const fmtRp = num => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+
+    function renderAll() {
+      // Update Datalist Unit
+      const dl = document.getElementById('unitDatalist');
+      dl.innerHTML = appData.units.map(u => `<option value="${u.KodeUnit}">${u.Jenis} - ${u.MerkTipe}</option>`).join('');
+
+      // Hitung KPI
+      const totalTon = appData.ritase.reduce((acc, r) => acc + Number(r.Tonase || 0), 0);
+      const totalLiter = appData.bbm.reduce((acc, b) => acc + Number(b.Liter || 0), 0);
+      const totalBiayaBBM = appData.bbm.reduce((acc, b) => acc + Number(b.TotalBiaya || 0), 0);
+      const readyUnits = appData.units.filter(u => u.Status === 'Ready').length;
+      const breakdownUnits = appData.units.filter(u => u.Status !== 'Ready').length;
+      const saldoKas = appData.kas.reduce((acc, k) => k.Tipe === 'Masuk' ? acc + Number(k.Nominal || 0) : acc - Number(k.Nominal || 0), 0);
+
+      document.getElementById('kpiTonase').textContent = `${totalTon.toLocaleString('id-ID')} Ton`;
+      document.getElementById('kpiRitaseCount').textContent = `${appData.ritase.length} Ritase tercatat`;
+      document.getElementById('kpiSolar').textContent = `${totalLiter.toLocaleString('id-ID')} Liter`;
+      document.getElementById('kpiSolarBiaya').textContent = fmtRp(totalBiayaBBM);
+      document.getElementById('kpiUnitReady').textContent = `${readyUnits} / ${appData.units.length} Unit`;
+      document.getElementById('kpiUnitBreakdown').textContent = `${breakdownUnits} Breakdown / Maintenance`;
+      document.getElementById('kpiSaldoKas').textContent = fmtRp(saldoKas);
+
+      // Dashboard Recent Ritase
+      document.getElementById('dashRecentRitase').innerHTML = appData.ritase.slice(0, 5).map(r => `
+        <tr>
+          <td class="p-2.5">${r.Tanggal}</td>
+          <td class="p-2.5 font-bold">${r.KodeUnit}</td>
+          <td class="p-2.5">${r.Material}</td>
+          <td class="p-2.5">${r.Asal_Pit} → ${r.Tujuan_Stockpile}</td>
+          <td class="p-2.5 text-right font-bold text-amber-500">${r.Tonase} T</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada data ritase</td></tr>';
+
+      // Dashboard Unit Status
+      document.getElementById('dashUnitStatusList').innerHTML = appData.units.map(u => {
+        const badgeColor = u.Status === 'Ready' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500';
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 text-xs">
+            <div>
+              <div class="font-bold">${u.KodeUnit} <span class="font-normal text-slate-400">(${u.Jenis})</span></div>
+              <div class="text-[11px] text-slate-500">HM: ${u.HM_Terakhir}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-semibold ${badgeColor}">${u.Status}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Tabel Ritase
+      document.getElementById('tableRitase').innerHTML = appData.ritase.map(r => `
+        <tr>
+          <td class="p-2.5"><div class="font-bold">${r.ID}</div><div class="text-slate-400">${r.Tanggal} (${r.Shift})</div></td>
+          <td class="p-2.5"><div class="font-bold">${r.KodeUnit}</div><div>${r.Operator}</div></td>
+          <td class="p-2.5">${r.Material}</td>
+          <td class="p-2.5">${r.Asal_Pit} → ${r.Tujuan_Stockpile}<div class="text-[10px] text-slate-400">${r.Catatan || ''}</div></td>
+          <td class="p-2.5 text-right font-bold">${r.Tonase} Ton</td>
+          <td class="p-2.5 text-center space-x-1">
+            <button onclick='printThermalTicket("RITASE", ${JSON.stringify(r)})' class="p-1.5 rounded bg-slate-200 dark:bg-slate-700 hover:bg-amber-500 hover:text-slate-900" title="Cetak Struk Thermal">
+              <i class="fa-solid fa-print"></i>
+            </button>
+            <button onclick="deleteRecord('Ritase','ritase','${r.ID}')" class="p-1.5 rounded bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Tabel BBM
+      document.getElementById('tableBBM').innerHTML = appData.bbm.map(b => `
+        <tr>
+          <td class="p-2.5">${b.Tanggal}<div class="text-[10px] text-slate-400">Petugas: ${b.Petugas}</div></td>
+          <td class="p-2.5 font-bold">${b.KodeUnit} <span class="font-normal text-slate-400">(HM ${b.HM_Isi})</span></td>
+          <td class="p-2.5 text-right font-bold text-blue-500">${b.Liter} L</td>
+          <td class="p-2.5 text-right">${fmtRp(b.TotalBiaya)}</td>
+          <td class="p-2.5 text-center">
+            ${b.FotoBukti ? `<button onclick="showPhotoModal('${b.FotoBukti}')" class="text-blue-500 underline"><i class="fa-solid fa-image"></i> Lihat</button>` : '-'}
+          </td>
+          <td class="p-2.5 text-center space-x-1">
+            <button onclick='printThermalTicket("BBM", ${JSON.stringify(b)})' class="p-1.5 rounded bg-slate-200 dark:bg-slate-700" title="Cetak Struk Solar">
+              <i class="fa-solid fa-print"></i>
+            </button>
+            <button onclick="deleteRecord('BBM','bbm','${b.ID}')" class="p-1.5 rounded bg-rose-500/15 text-rose-500">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Tabel Units
+      document.getElementById('tableUnits').innerHTML = appData.units.map(u => {
+        const badgeColor = u.Status === 'Ready' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500';
+        return `
+          <tr>
+            <td class="p-2.5 font-bold">${u.KodeUnit}</td>
+            <td class="p-2.5">${u.Jenis} — <span class="text-slate-400">${u.MerkTipe}</span></td>
+            <td class="p-2.5 text-right font-mono">${u.HM_Terakhir} HM</td>
+            <td class="p-2.5"><span class="px-2 py-0.5 rounded font-semibold ${badgeColor}">${u.Status}</span></td>
+            <td class="p-2.5 text-center space-x-1">
+              <button onclick="toggleUnitStatus('${u.ID}')" class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold">
+                Ganti Status
+              </button>
+              <button onclick="deleteRecord('Units','units','${u.ID}')" class="p-1.5 rounded bg-rose-500/15 text-rose-500">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Tabel Absensi
+      document.getElementById('tableAbsensi').innerHTML = appData.absensi.map(a => `
+        <tr>
+          <td class="p-2.5">${a.Tanggal}</td>
+          <td class="p-2.5"><div class="font-bold">${a.NamaKaryawan}</div><div class="text-slate-400">${a.Jabatan}</div></td>
+          <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-semibold">${a.StatusHadir}</span></td>
+          <td class="p-2.5 text-center">${a.LemburJam} Jam</td>
+          <td class="p-2.5">${a.Keterangan || '-'}</td>
+          <td class="p-2.5 text-center">
+            <button onclick="deleteRecord('Absensi','absensi','${a.ID}')" class="p-1.5 rounded bg-rose-500/15 text-rose-500">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Tabel Kas
+      document.getElementById('tableKas').innerHTML = appData.kas.map(k => {
+        const isMasuk = k.Tipe === 'Masuk';
+        return `
+          <tr>
+            <td class="p-2.5">${k.Tanggal}</td>
+            <td class="p-2.5 font-semibold">${k.Kategori}</td>
+            <td class="p-2.5">${k.Deskripsi}</td>
+            <td class="p-2.5 text-right font-bold ${isMasuk ? 'text-emerald-500' : 'text-rose-500'}">
+              ${isMasuk ? '+' : '-'} ${fmtRp(k.Nominal)}
+            </td>
+            <td class="p-2.5 text-center">
+              ${k.FotoNota ? `<button onclick="showPhotoModal('${k.FotoNota}')" class="text-purple-500 underline"><i class="fa-solid fa-receipt"></i> Nota</button>` : '-'}
+            </td>
+            <td class="p-2.5 text-center">
+              <button onclick="deleteRecord('Kas','kas','${k.ID}')" class="p-1.5 rounded bg-rose-500/15 text-rose-500">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== CETAK THERMAL, WHATSAPP, EXCEL & PDF ====================
+    function printThermalTicket(type, item) {
+      const area = document.getElementById('thermalPrintArea');
+      if (type === 'RITASE') {
+        area.innerHTML = `
+          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
+            <b>MINEOPS LITE</b><br/>TIKET RITASE HAULING
+          </div>
+          No: ${item.ID}<br/>
+          Tgl: ${item.Tanggal}<br/>
+          Shift: ${item.Shift}<br/>
+          Unit: <b>${item.KodeUnit}</b><br/>
+          Opt: ${item.Operator}<br/>
+          Mat: ${item.Material}<br/>
+          Rute: ${item.Asal_Pit} - ${item.Tujuan_Stockpile}<br/>
+          <b>TONASE: ${item.Tonase} TON</b><br/>
+          <div style="text-align:center;border-top:1px dashed #000;margin-top:6px;padding-top:4px;">
+            Checker Lapangan
+          </div>
+        `;
+      } else {
+        area.innerHTML = `
+          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:4px;margin-bottom:4px;">
+            <b>MINEOPS LITE</b><br/>BUKTI PENGISIAN SOLAR
+          </div>
+          No: ${item.ID}<br/>
+          Tgl: ${item.Tanggal}<br/>
+          Unit: <b>${item.KodeUnit}</b><br/>
+          HM/KM: ${item.HM_Isi}<br/>
+          <b>VOLUME: ${item.Liter} LITER</b><br/>
+          Total: ${fmtRp(item.TotalBiaya)}<br/>
+          Petugas: ${item.Petugas}<br/>
+          <div style="text-align:center;border-top:1px dashed #000;margin-top:6px;padding-top:4px;">
+            TTD Operator / Fuelman
+          </div>
+        `;
+      }
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    function sendWhatsAppReport() {
+      const totalTon = appData.ritase.reduce((a, b) => a + Number(b.Tonase || 0), 0);
+      const totalLiter = appData.bbm.reduce((a, b) => a + Number(b.Liter || 0), 0);
+      const ready = appData.units.filter(u => u.Status === 'Ready').length;
+      const saldo = appData.kas.reduce((a, k) => k.Tipe === 'Masuk' ? a + Number(k.Nominal || 0) : a - Number(k.Nominal || 0), 0);
+
+      const text = `*LAPORAN OPERASIONAL TAMBANG (MINEOPS)*\n` +
+        `Tanggal: ${new Date().toLocaleDateString('id-ID')}\n\n` +
+        `• Total Ritase: ${appData.ritase.length} Rit\n` +
+        `• Total Produksi: ${totalTon.toLocaleString('id-ID')} Ton\n` +
+        `• Pemakaian Solar: ${totalLiter.toLocaleString('id-ID')} Liter\n` +
+        `• Kesiapan Unit: ${ready}/${appData.units.length} Ready\n` +
+        `• Saldo Kas Site: ${fmtRp(saldo)}\n\n` +
+        `_Dikirim otomatis dari MineOps Lite_`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function exportAllExcel() {
+      const wb = XLSX.utils.book_new();
+      ['ritase', 'bbm', 'units', 'absensi', 'kas'].forEach(key => {
+        const cleanData = appData[key].map(({ FotoBukti, FotoNota, ...rest }) => rest);
+        const ws = XLSX.utils.json_to_sheet(cleanData);
+        XLSX.utils.book_append_sheet(wb, ws, key.toUpperCase());
+      });
+      XLSX.writeFile(wb, `Laporan_Tambang_${new Date().toISOString().slice(0,10)}.xlsx`);
+    }
+
+    function exportSummaryPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(14);
+      doc.text('LAPORAN PRODUKSI & OPERASIONAL TAMBANG', 14, 16);
+      doc.setFontSize(9);
+      doc.text(`Dicetak pada: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+
+      doc.autoTable({
+        startY: 28,
+        head: [['Tanggal', 'Unit', 'Operator', 'Material', 'Rute', 'Tonase']],
+        body: appData.ritase.map(r => [r.Tanggal, r.KodeUnit, r.Operator, r.Material, `${r.Asal_Pit} -> ${r.Tujuan_Stockpile}`, `${r.Tonase} T`])
+      });
+
+      doc.save(`Laporan_Tambang_${new Date().toISOString().slice(0,10)}.pdf`);
+    }
+
+    // ==================== BACKUP & RESTORE ====================
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_MineOps_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    async function restoreBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.ritase || !parsed.units) throw new Error('Format file backup tidak valid');
+          appData = parsed;
+          localStorage.setItem('mineops_local_data', JSON.stringify(appData));
+          if (GAS_URL) {
+            await callGAS({ action: 'restoreBackup', backupData: appData });
+          }
+          renderAll();
+          alert('Restore database berhasil!');
+        } catch (err) {
+          alert('Gagal restore: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function saveSettingsGasUrl() {
+      GAS_URL = document.getElementById('settingsGasUrl').value.trim();
+      localStorage.setItem('mineops_gas_url', GAS_URL);
+      alert('URL Google Apps Script disimpan. Silakan klik tombol Sync di header.');
+    }
+  </script>
+</body>
+</html>
